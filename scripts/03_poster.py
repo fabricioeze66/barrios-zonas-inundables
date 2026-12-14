@@ -129,7 +129,7 @@ o.append(f'<rect x="40" y="{yy+5}" width="30" height="9" fill="{CARTA}" stroke="
 bx = 430
 o.append(T('BARRIOS POPULARES · FAMILIAS', bx, ly, 14, CP, TINTA, track=0.5))
 o.append(f'<circle cx="{bx+10}" cy="{ly+26}" r="9" fill="{AMA}" stroke="{TINTA}" stroke-width="1.6"/>' + T('En área de riesgo', bx + 28, ly + 31, 15, CPR, TINTA))
-o.append(f'<circle cx="{bx+10}" cy="{ly+58}" r="9" fill="{CARTA}" stroke="{TINTA}" stroke-width="1.6"/>' + T('Fuera de ellas', bx + 28, ly + 63, 15, CPR, TINTA))
+o.append(f'<circle cx="{bx+10}" cy="{ly+58}" r="9" fill="{CARTA}" stroke="{TINTA}" stroke-width="1.6"/>' + T('Fuera de esas áreas', bx + 28, ly + 63, 15, CPR, TINTA))
 base = ly + 150
 for v, xx in ((100, bx + 12), (1000, bx + 62), (3000, bx + 140)):
     r = K * np.sqrt(v)
@@ -146,7 +146,7 @@ print('leyenda hasta', round(base + 16))
 o.append('<g inkscape:groupmode="layer" inkscape:label="Método">')
 my = 1000
 o.append(f'<rect x="{cx}" y="{my}" width="{cw}" height="2" fill="{TINTA}"/>' + T('CÓMO SE CONTÓ', cx, my + 24, 13, CP, TINTA, track=0.5))
-txt, _ = parrafo('Un barrio cuenta como en riesgo si la mitad o más de su superficie cae en las Áreas I, II o III. Familias: estimación del RENABAP.', cx, my + 48, 15, FR, TINTA, cw, 21)
+txt, _ = parrafo('Un barrio cuenta como en riesgo si la mitad o más de su superficie cae en las Áreas I, II o III. Que la ley no zonifique un lugar no quiere decir que no se inunde. Familias: estimación del RENABAP.', cx, my + 48, 15, FR, TINTA, cw, 21)
 o.append(txt + '</g>')
 
 # ---------- pie

@@ -1,0 +1,70 @@
+{
+ "barrios": 99,
+ "familias": 21638,
+ "barrios_mitad_en_riesgo": 48,
+ "familias_mitad_en_riesgo": 7579,
+ "barrios_algo_en_riesgo": 55,
+ "barrios_ciudad_defendida": 46,
+ "familias_ciudad_defendida": 13311,
+ "familias_algo_en_riesgo": 9708,
+ "por_clase_dominante": {
+  "Sin zonificar": {
+   "barrios": 52,
+   "familias": 14455
+  },
+  "Área I": {
+   "barrios": 1,
+   "familias": 53
+  },
+  "Área II": {
+   "barrios": 8,
+   "familias": 585
+  },
+  "Área III": {
+   "barrios": 38,
+   "familias": 6545
+  }
+ },
+ "por_localidad": {
+  "Arroyo Aguiar": {
+   "barrios": 1,
+   "familias": 47,
+   "fam_riesgo": 47
+  },
+  "Arroyo Leyes": {
+   "barrios": 2,
+   "familias": 77,
+   "fam_riesgo": 77
+  },
+  "Recreo": {
+   "barrios": 6,
+   "familias": 529,
+   "fam_riesgo": 529
+  },
+  "San José Del Rincón": {
+   "barrios": 6,
+   "familias": 385,
+   "fam_riesgo": 385
+  },
+  "Santa Fe": {
+   "barrios": 69,
+   "familias": 19099,
+   "fam_riesgo": 5788
+  },
+  "Santo Tomé": {
+   "barrios": 9,
+   "familias": 1155,
+   "fam_riesgo": 407
+  },
+  "Sauce Viejo": {
+   "barrios": 6,
+   "familias": 346,
+   "fam_riesgo": 346
+  }
+ },
+ "servicios_en_riesgo": {
+  "con_red_cloacal_todos": 0,
+  "pozo_ciego_todos": 97,
+  "agua_irregular_pct": 33.3
+ }
+}

@@ -12,7 +12,7 @@ Cruce de los **barrios populares del RENABAP 2023** con las **áreas de riesgo h
 | Barrios con la mitad o más de su superficie en un área de riesgo | **48** barrios, **7.579 familias** (35 %) |
 | Barrios con alguna parte en un área de riesgo (más del 5 %) | 55 barrios, 9.708 familias |
 | Barrios del casco de Santa Fe, rodeado por defensas | 46 barrios, **13.311 familias** |
-| Barrios con red cloacal | **0 de 99**; 97 desagotan a pozo ciego |
+| Barrios donde la red cloacal es el desagüe principal | **0 de 99**: en 94 es solo pozo ciego, en 3 cámara séptica y pozo, en 2 a la intemperie |
 
 De los 48 barrios en riesgo, 38 (6.545 familias) están sobre todo en el **Área III**, 8 (585 familias) en el **Área II** y uno (53 familias) en el **Área I**. El más grande es **Alto Verde**, con unas 3.300 familias.
 

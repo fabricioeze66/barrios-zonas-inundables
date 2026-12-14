@@ -90,31 +90,39 @@ o.append('</g>')
 def caja(x, y, w, h):
     return (f'<rect x="{x+6}" y="{y+6}" width="{w}" height="{h}" fill="{TINTA}" opacity="0.85"/>'
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{CARTA}" stroke="{TINTA}" stroke-width="3"/>')
-# leyenda de barrios, arriba a la derecha (sobre las islas, donde no hay barrios)
+# leyenda de barrios, arriba a la derecha (sobre las islas; deja ver Villa Juana y el barrio de arriba)
 o.append('<g inkscape:groupmode="layer" inkscape:label="Leyenda barrios">')
-bx, by, bw, bh = MX + MW - 318, MY + 22, 296, 250
+bx, by, bw, bh = 752, 238, 274, 222
 o.append(caja(bx, by, bw, bh))
-o.append(T('BARRIOS POPULARES', bx + 18, by + 34, 20, CP, TINTA))
-o.append(f'<circle cx="{bx+31}" cy="{by+62}" r="13" fill="{AMA}" stroke="{TINTA}" stroke-width="2"/>' + T('En área de riesgo', bx + 54, by + 70, 21, FM, TINTA))
-o.append(f'<circle cx="{bx+31}" cy="{by+100}" r="13" fill="{CARTA}" stroke="{TINTA}" stroke-width="2"/>' + T('Fuera de esas áreas', bx + 54, by + 108, 21, FM, TINTA))
-o.append(T('Familias por barrio', bx + 18, by + 146, 18, FR, GRIS))
-base = by + 214
-for v, xx in ((100, bx + 34), (1000, bx + 100), (3000, bx + 200)):
+o.append(T('CADA CÍRCULO, UN BARRIO', bx + 16, by + 28, 17, CP, TINTA))
+o.append(f'<circle cx="{bx+28}" cy="{by+52}" r="12" fill="{AMA}" stroke="{TINTA}" stroke-width="2"/>' + T('En zona inundable', bx + 50, by + 59, 20, FM, TINTA))
+o.append(f'<circle cx="{bx+28}" cy="{by+84}" r="12" fill="{CARTA}" stroke="{TINTA}" stroke-width="2"/>' + T('Fuera de esas zonas', bx + 50, by + 91, 20, FM, TINTA))
+base = by + 194
+for v, xx, t in ((100, bx + 30, '100'), (1000, bx + 84, '1.000'), (3000, bx + 178, '3.000 familias')):
     r = K * np.sqrt(v)
-    o.append(f'<circle cx="{xx}" cy="{base - r:.1f}" r="{r:.1f}" fill="none" stroke="{TINTA}" stroke-width="1.8"/>' + T(miles(v), xx, base + 24, 18, FM, TINTA, 'middle'))
+    o.append(f'<circle cx="{xx}" cy="{base - r:.1f}" r="{r:.1f}" fill="none" stroke="{TINTA}" stroke-width="1.8"/>' + T(t, xx, base + 20, 16, FM, TINTA, 'middle'))
+o.append('</g>')
+# nota sobre los círculos blancos, a la izquierda del casco de Santa Fe
+o.append('<g inkscape:groupmode="layer" inkscape:label="Nota círculos blancos">')
+nx, ny, nw, nh = 52, 636, 214, 206
+o.append(caja(nx, ny, nw, nh))
+o.append(f'<circle cx="{nx+26}" cy="{ny+27}" r="12" fill="{CARTA}" stroke="{TINTA}" stroke-width="2"/>' + T('LOS BLANCOS', nx + 46, ny + 34, 19, CP, TINTA))
+txt, _ = parrafo('Barrios del casco de Santa Fe, rodeado por defensas. La ley no marca esa zona como inundable.', nx + 16, ny + 66, 19, FM, TINTA, nw - 28, 24)
+o.append(txt)
+o.append(f'<path d="M{nx+nw+4},{ny+60} C{nx+nw+30},{ny+60} 290,{ny+30} 312,{ny+4}" fill="none" stroke="{TINTA}" stroke-width="2.6"/><circle cx="312" cy="{ny+4}" r="5" fill="{TINTA}"/>')
 o.append('</g>')
 # leyenda de las áreas, abajo a la derecha (sobre Entre Ríos)
 o.append('<g inkscape:groupmode="layer" inkscape:label="Leyenda áreas">')
-lx0, ly0, lw, lh = MX + MW - 418, MY + MH - 330, 396, 308
+lx0, ly0, lw, lh = MX + MW - 418, 968, 396, 266
 o.append(caja(lx0, ly0, lw, lh))
 o.append(T('ÁREAS DE RIESGO · LEY 11.730', lx0 + 18, ly0 + 34, 20, CP, TINTA))
 for i, (sw, t) in enumerate(((TINTA, 'Área I · cauces y agua'), (GRAF, 'Área II · evacuación de crecidas'),
                              (CLARO, 'Área III · otras con riesgo'), (PAPEL, 'Sin zonificar'))):
-    yy = ly0 + 54 + i * 38
+    yy = ly0 + 50 + i * 34
     o.append(f'<rect x="{lx0+18}" y="{yy}" width="36" height="24" fill="{sw}" stroke="{TINTA}" stroke-width="2"/>' + T(t, lx0 + 66, yy + 20, 21, FM, TINTA))
-yy = ly0 + 54 + 4 * 38
+yy = ly0 + 50 + 4 * 34
 o.append(f'<rect x="{lx0+18}" y="{yy+7}" width="36" height="11" fill="{CARTA}" stroke="{TINTA}" stroke-width="2"/>' + T('Defensa', lx0 + 66, yy + 20, 21, FM, TINTA))
-km = 5000 / (E['xmax'] - E['xmin']) * MW; sx0 = lx0 + 18; sy0 = ly0 + lh - 26
+km = 5000 / (E['xmax'] - E['xmin']) * MW; sx0 = lx0 + 18; sy0 = ly0 + 50 + 5 * 34 + 12
 for i in range(5):
     o.append(f'<rect x="{sx0 + i*km/5:.1f}" y="{sy0}" width="{km/5:.1f}" height="8" fill="{TINTA if i % 2 == 0 else PAPEL}" stroke="{TINTA}" stroke-width="1.2"/>')
 o.append(T('5 km', sx0 + km + 12, sy0 + 9, 18, FM, TINTA))
@@ -165,14 +173,14 @@ def bloque(y, rotulo, cifra, texto, color, resalte):
 y = yb + hb + 70
 g, y = bloque(y, 'EN ÁREAS DE RIESGO HÍDRICO', miles(fr), f'familias de {br} barrios viven en zonas que la Ley 11.730 marca como inundables. El barrio más grande es Alto Verde, con 3.300.', AMA, True); o.append(g)
 g, y = bloque(y + 46, 'DETRÁS DE LAS DEFENSAS', miles(fd), f'familias de {bd} barrios del casco de Santa Fe dependen de terraplenes y bombas. En 2003 el Salado entró por un tramo sin terminar de la defensa oeste.', CARTA, False); o.append(g)
-g, y = bloque(y + 46, 'SIN CLOACA', '0 DE 99', f'barrios tienen red cloacal: {res["servicios_en_riesgo"]["pozo_ciego_todos"]} desagotan a pozo ciego.', None, False); o.append(g)
+g, y = bloque(y + 46, 'SIN CLOACA', '0 DE 99', 'barrios desagotan sobre todo a la red cloacal: en 94 es solo pozo ciego, en 3 cámara séptica y pozo, y en 2, a la intemperie.', None, False); o.append(g)
 o.append('</g>')
 print('números: cifras hasta', round(y))
 
 o.append('<g inkscape:groupmode="layer" inkscape:label="Método y fuentes">')
 my = y + 56
 o.append(f'<rect x="40" y="{my}" width="1000" height="2.5" fill="{TINTA}"/>' + T('CÓMO SE CONTÓ', 40, my + 32, 20, CP, TINTA, track=0.5))
-txt, yy = parrafo(f'Un barrio cuenta como en riesgo si la mitad o más de su superficie cae en las Áreas I, II o III. Que la ley no zonifique un lugar no quiere decir que no se inunde. Las familias son estimaciones del RENABAP; las otras {miles(fo)} viven en {bo} barrios de Santo Tomé, en una zona sin zonificar.', 40, my + 64, 22, FR, TINTA, 1000, 29)
+txt, yy = parrafo(f'Un barrio cuenta como en riesgo si la mitad o más de su superficie cae en las Áreas I, II o III. Que la ley no zonifique un lugar no quiere decir que no se inunde. Familias y servicios: lo que releva el RENABAP para la mayoría de cada barrio. Las otras {miles(fo)} familias viven en {bo} barrios de Santo Tomé, en una zona sin zonificar.', 40, my + 64, 22, FR, TINTA, 1000, 29)
 o.append(txt)
 txt, yy = parrafo('Fuentes: RENABAP 2023, Secretaría de Integración Socio Urbana · Áreas de riesgo hídrico (Ley 11.730), Secretaría de Recursos Hídricos de Santa Fe · Trazas de defensas, Secretaría de Aguas · vía IDESF. Mapa: QGIS. Diseño: Inkscape.', 40, yy + 40, 17, FR, GRIS, 1000, 23)
 o.append(txt + '</g></svg>')
